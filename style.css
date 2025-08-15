@@ -1,0 +1,252 @@
+/* Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #FF6F61 0%, #e63946 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; visibility: hidden; }
+}
+
+
+body > .position-fixed {
+  animation: fadeOut 0.5s ease 2s forwards;
+}
+
+
+
+.glass-container {
+  width: 100%;
+  max-width: 1200px;
+  position: relative;
+}
+
+/* Title Card */
+.title-card {
+  background: rgba(165, 214, 167, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 30px;
+  width: 50%;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  z-index: 1;
+}
+
+.title-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  pointer-events: none;
+}
+
+.heads {
+  position: relative;
+}
+
+#headings {
+  font-size: 4rem;
+  margin-bottom: 0;
+  font-weight: bold;
+  color: #e63946;
+  text-shadow: 1px 1px 3px rgba(8, 8, 8, 0.2);
+}
+
+#calc {
+  font-size: 2rem;
+  letter-spacing: 0.3rem;
+  display: block;
+  margin-top: -0.5rem;
+  color: #555;
+  font-weight: 400;
+}
+
+/* Calculator Card */
+.calculator-card {
+  background: rgba(249, 217, 169, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 30px;
+  width: 30%;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.calculator-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  pointer-events: none;
+}
+
+/* Input Styles */
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-group-text {
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #333;
+  font-weight: 500;
+}
+
+.form-control {
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #333;
+}
+
+.form-control:focus {
+  background: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 0 0.25rem rgba(239, 69, 83, 0.25);
+}
+
+/* Gender Buttons */
+.btn-outline-gender {
+  border: 2px solid #3F51B5 !important;
+  color: #3F51B5 !important;
+  margin: 0 5px;
+  background-color: transparent !important;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-gender:hover {
+  background-color: #C5CAE9 !important;
+  color: #283593 !important;
+}
+
+.btn-check:checked + .btn-outline-gender {
+  background-color: #3F51B5 !important;
+  color: #ffffff !important;
+}
+
+/* Calculate Button */
+.btn-prime {
+  background-color: #ef4553 !important;
+  border: none !important;
+  color: white !important;
+  padding: 12px 0;
+  font-weight: bold;
+  width: 100%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.btn-prime:hover {
+  background-color: #E64A19 !important;
+  transform: translateY(-2px);
+}
+
+.btn-prime:active {
+  background-color: #b13f37 !important;
+  transform: translateY(0);
+}
+
+
+#result {
+  margin-top: 20px;
+  padding: 10px;
+  background-color: rgba(249, 246, 246, 0.8);
+  border-radius: 8px;
+  text-align: center;
+  display: none; 
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+
+@media (max-width: 1200px) {
+  .title-card {
+    width: 60%;
+  }
+  .calculator-card {
+    width: 35%;
+  }
+}
+
+@media (max-width: 992px) {
+  .glass-container {
+    flex-direction: column;
+    align-items: center;
+  }
+  .title-card {
+    width: 80%;
+    margin-bottom: 30px;
+    position: static;
+    transform: none;
+  }
+  .calculator-card {
+    width: 60%;
+    position: static;
+    transform: none;
+    margin-top: 0;
+    right: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .title-card,
+  .calculator-card {
+    width: 90%;
+  }
+  #headings {
+    font-size: 3rem;
+  }
+  #calc {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .title-card,
+  .calculator-card {
+    width: 95%;
+    padding: 20px;
+  }
+  #headings {
+    font-size: 2.5rem;
+  }
+  .btn-outline-gender {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.875rem;
+  }
+}
